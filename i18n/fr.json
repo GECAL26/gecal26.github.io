@@ -82,6 +82,10 @@
     "deadline": "Clôture le {date}", "days_one": "{n} jour restant", "days_other": "{n} jours restants",
     "last_day": "dernier jour", "closed": "clôturé", "soon": "clôture bientôt",
     "link": "Plus d'informations", "published": "Publié le {date}", "virtual": "En ligne",
+    "resources": {"overline": "À garder sous la main", "title": "Ressources permanentes",
+      "lead": "Cours ouverts, données et réseaux sans date limite qu'il vaut la peine de connaître.",
+      "empty": "Aucune ressource pour le moment.",
+      "types": {"course": "Cours", "data": "Données", "guide": "Guide", "tool": "Outil", "network": "Réseau"}},
     "subscribe": {
       "overline": "Liste de diffusion", "title": "Recevoir les actualités par courriel",
       "body": "La liste de diffusion du groupe annonce les congrès, bourses, cours et séminaires d'autres institutions. Un courriel de temps en temps, et le désabonnement est possible à tout moment.",

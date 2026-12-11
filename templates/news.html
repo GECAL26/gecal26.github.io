@@ -36,6 +36,19 @@
   </section>
   {% endif %}
 
+  {% if resources %}
+  <section class="section" aria-labelledby="res-title">
+    <div class="section__head">
+      <p class="gecal-overline">{{ t('news.resources.overline') }}</p>
+      <h2 class="h2" id="res-title">{{ t('news.resources.title') }}</h2>
+      <p class="lead">{{ t('news.resources.lead') }}</p>
+    </div>
+    <div class="resources">
+      {% for r in resources %}{{ ui.resource_card(r, t) }}{% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
   {% if news_past %}
   <section class="section" aria-labelledby="news-past-title">
     <div class="section__head"><h2 class="h2" id="news-past-title">{{ t('news.archive') }}</h2></div>

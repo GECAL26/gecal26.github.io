@@ -113,6 +113,17 @@
 </article>
 {% endmacro %}
 
+{# Recurso permanente: sin fecha de cierre, a diferencia de una novedad. #}
+{% macro resource_card(r, t) %}
+<article class="res">
+  <p class="gecal-overline">{{ r.type_label }}</p>
+  <h3 class="gecal-card__title"><a href="{{ r.link }}">{{ r.title }}</a></h3>
+  {% if r.org %}<p class="news-card__org">{{ r.org }}</p>{% endif %}
+  {% if r.summary %}<p class="gecal-card__body">{{ r.summary }}</p>{% endif %}
+  {% if r.note %}<p class="res__note">{{ r.note }}</p>{% endif %}
+</article>
+{% endmacro %}
+
 {# Lista de difusión por correo. Aparece cuando data/site.json tiene el grupo cargado. #}
 {% macro news_subscribe(t, heading_id=None) %}
 {% if news_group.url or news_group.subscribe %}

@@ -82,6 +82,10 @@
     "deadline": "Closes on {date}", "days_one": "{n} day left", "days_other": "{n} days left",
     "last_day": "last day", "closed": "closed", "soon": "closing soon",
     "link": "More information", "published": "Published on {date}", "virtual": "Online",
+    "resources": {"overline": "Worth keeping at hand", "title": "Standing resources",
+      "lead": "Open courses, data and networks with no closing date that are worth knowing about.",
+      "empty": "No resources listed yet.",
+      "types": {"course": "Course", "data": "Data", "guide": "Guide", "tool": "Tool", "network": "Network"}},
     "subscribe": {
       "overline": "Mailing list", "title": "Get the news by email",
       "body": "The group mailing list announces conferences, grants, courses and seminars from other institutions. An email every now and then, and you can unsubscribe at any time.",

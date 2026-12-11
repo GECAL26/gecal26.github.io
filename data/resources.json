@@ -1,0 +1,25 @@
+{
+  "_nota": "Recursos permanentes: cursos abiertos, datos, guías, herramientas y redes que no tienen fecha de cierre. Lo que sí tiene fecha límite va en data/news.json. Campos: id (único, sin espacios); type: course, data, guide, tool o network; title, summary y note: texto o {es,en,fr,pt}; org: de quién es; note: una línea corta de condiciones (idioma, costo, modalidad), separada con ·; link: página oficial; draft:true lo oculta en producción. Se publican al final de la página de Novedades, en el orden en que están acá.",
+  "resources": [
+    {
+      "id": "arset-fundamentos-calidad-aire",
+      "type": "course",
+      "title": "Fundamentals of Remote Sensing for Air Quality Applications",
+      "org": "ARSET, NASA",
+      "summary": "Curso introductorio de teledetección aplicada a la calidad del aire: qué contaminantes se observan desde el espacio, cómo se derivan los parámetros geofísicos a partir de la radiación que miden los sensores, qué productos hay disponibles y qué puede y qué no puede resolver el satélite. Dos horas, con certificado al terminar; hay que crear una cuenta gratuita en la plataforma de ARSET.",
+      "note": "Autoguiado · en inglés · gratuito",
+      "link": "https://www.earthdata.nasa.gov/learn/trainings/fundamentals-remote-sensing-air-quality-applications",
+      "draft": false
+    },
+    {
+      "id": "sds-was-nodo-americas",
+      "type": "network",
+      "title": "SDS-WAS: el sistema de avisos de tormentas de polvo y su nodo para las Américas",
+      "org": "Organización Meteorológica Mundial y CIMH",
+      "summary": "El SDS-WAS funciona como una federación de centros de investigación, servicios operativos y usuarios, organizada en nodos regionales: más de 25 organizaciones aportan pronósticos diarios de polvo, con nueve modelos globales y más de quince regionales. El nodo de las Américas lo coordina el Centro Regional de Barbados, en el Instituto de Meteorología e Hidrología del Caribe.",
+      "note": "En inglés",
+      "link": "https://community.wmo.int/node/37389",
+      "draft": false
+    }
+  ]
+}

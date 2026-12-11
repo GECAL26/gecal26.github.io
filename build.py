@@ -51,6 +51,7 @@ COUNTRY_ORDER = sorted(COUNTRY_TZ)
 COLORS = ["cyan", "blue", "teal", "green", "lime", "orange"]  # decorativos; el nombre del país siempre va escrito
 NEWS_TYPES = ["congress", "grant", "course", "seminar", "call", "other"]  # tipos válidos en data/news.json
 PART_FORMATS = ["talk", "poster", "training", "attendance", "organization"]  # aportes en data/participations.json
+RES_TYPES = ["course", "data", "guide", "tool", "network"]  # tipos válidos en data/resources.json
 NEWS_DAYS = 120   # sin 'until' ni 'deadline', una novedad pasa al archivo a los 120 días
 SOON_DAYS = 15    # a esta altura la fecha límite se marca como "cierra pronto"
 RSS_ITEMS = 20
@@ -100,6 +101,7 @@ net = json.loads((ROOT / "data/network.json").read_text("utf-8"))
 events_raw = json.loads((ROOT / "data/events.json").read_text("utf-8"))["events"]
 news_raw = json.loads((ROOT / "data/news.json").read_text("utf-8"))["news"]
 parts_raw = json.loads((ROOT / "data/participations.json").read_text("utf-8"))["participations"]
+res_raw = json.loads((ROOT / "data/resources.json").read_text("utf-8"))["resources"]
 map_data = json.loads((ROOT / "data/map.json").read_text("utf-8"))
 published = Counter(m["country"] for m in members_raw)
 zone_codes = [c for c in site.get("zone_countries") or sorted(net["countries"]) if c in COUNTRY_TZ]
@@ -139,6 +141,19 @@ for p in parts_raw:  # un nombre mal cargado acá es el nombre de una persona: q
             raise SystemExit(f"data/participations.json: {p['id']}: hay un aporte sin 'people'")
         if c.get("format") and c["format"] not in PART_FORMATS:
             raise SystemExit(f"data/participations.json: {p['id']}: 'format' es {c['format']!r}; tiene que ser uno de {', '.join(PART_FORMATS)}")
+
+vistos = set()
+for r in res_raw:
+    faltan = [k for k in ("id", "type", "title", "link") if not r.get(k)]
+    if faltan:
+        raise SystemExit(f"data/resources.json: a {r.get('id') or r} le faltan: {', '.join(faltan)}")
+    if r["type"] not in RES_TYPES:
+        raise SystemExit(f"data/resources.json: {r['id']}: 'type' es {r['type']!r}; tiene que ser uno de {', '.join(RES_TYPES)}")
+    if r["id"] in vistos:
+        raise SystemExit(f"data/resources.json: el id {r['id']!r} está repetido")
+    vistos.add(r["id"])
+    if not r["link"].startswith(("https://", "http://")):
+        raise SystemExit(f"data/resources.json: {r['id']}: 'link' tiene que empezar con https://, no {r['link']!r}")
 
 # Calendario público de GECAL: suscribirse desde Google o desde cualquier otra aplicación (webcal://).
 calendar = {
@@ -263,6 +278,17 @@ def participation_views(lang):
     return salida
 
 
+def resource_views(lang):
+    """Lo que no tiene fecha de cierre: cursos abiertos, datos, redes."""
+    lookup = make_t(lang)[2]
+    return [{
+        "id": r["id"], "type": r["type"], "type_label": lookup(f"news.resources.types.{r['type']}"),
+        "title": texto(r["title"], lang), "org": r.get("org") or "",
+        "summary": texto(r["summary"], lang) if r.get("summary") else "",
+        "note": texto(r["note"], lang) if r.get("note") else "", "link": r["link"],
+    } for r in res_raw if not (r.get("draft") and not DRAFTS)]
+
+
 def rss(lang, items, lookup):
     """Feed de novedades, para quien prefiere seguirlas sin correo."""
     pagina = f"{SITE_URL}/{lang}/{PAGES['news']}/"
@@ -344,6 +370,7 @@ for lang in LANGS:
     upcoming, past = event_views(lang)
     news_current, news_past = news_views(lang)
     participations = participation_views(lang)
+    resources = resource_views(lang)
     news_types = [{"slug": x, "name": lookup(f"news.types.{x}")} for x in NEWS_TYPES
                   if any(n["type"] == x for n in news_current + news_past)]
 
@@ -401,7 +428,7 @@ for lang in LANGS:
             filter_tools=filter_tools, top_tools=top_tools, upcoming=upcoming, past=past,
             next_event=upcoming[0] if upcoming else None, calendar=calendar, news_group=news_group,
             news_current=news_current, news_past=news_past, news_types=news_types, latest_news=news_current[:3],
-            participations=participations,
+            participations=participations, resources=resources,
             as_of_text=fmt_date(datetime.fromisoformat(net["as_of"]).date(), lang, short=True),
         )
         outdir.mkdir(parents=True, exist_ok=True)
@@ -439,4 +466,4 @@ for page, folder in PAGES.items():
 
 print(f"OK: {len(LANGS) * len(PAGES)} páginas en dist/ · {len(members_raw)} perfiles publicados · eventos próximos: {len(upcoming)}"
       f" · novedades: {len(news_current)} vigentes y {len(news_past)} en archivo"
-      f" · participaciones: {len(participations)} · SITE_URL={SITE_URL}")
+      f" · participaciones: {len(participations)} · recursos: {len(resources)} · SITE_URL={SITE_URL}")

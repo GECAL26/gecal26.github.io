@@ -82,6 +82,10 @@
     "deadline": "Cierra el {date}", "days_one": "queda {n} día", "days_other": "quedan {n} días",
     "last_day": "último día", "closed": "cerrada", "soon": "cierra pronto",
     "link": "Más información", "published": "Publicada el {date}", "virtual": "Virtual",
+    "resources": {"overline": "Para tener a mano", "title": "Recursos permanentes",
+      "lead": "Cursos abiertos, datos y redes que no tienen fecha de cierre y conviene conocer.",
+      "empty": "Todavía no hay recursos cargados.",
+      "types": {"course": "Curso", "data": "Datos", "guide": "Guía", "tool": "Herramienta", "network": "Red"}},
     "subscribe": {
       "overline": "Lista de correo", "title": "Recibir las novedades por mail",
       "body": "La lista de difusión del grupo avisa de congresos, becas, cursos y seminarios de otras instituciones. Un correo cada tanto, y se puede dar de baja en cualquier momento.",
