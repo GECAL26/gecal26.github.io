@@ -66,14 +66,14 @@
     "add_to_calendar": "Adicionar à minha agenda",
     "calendar": {"overline": "Calendário", "title": "Acompanhar o calendário do GECAL", "body": "As reuniões são publicadas no calendário do grupo. Ao assinar, cada reunião aparece sozinha na agenda de cada um, com as mudanças de horário incluídas.", "google": "Adicionar ao Google Agenda", "ics": "Assinar de outro aplicativo"},
     "participations": {"overline": "A rede nos eventos", "title": "Participações do GECAL",
-      "lead": "Congressos, oficinas e cursos onde integrantes da rede apresentaram trabalhos ou participaram em nome do grupo.",
+      "lead": "Onde a rede esteve e o que cada um apresentou.",
       "empty": "Ainda não há participações registradas.",
       "formats": {"talk": "Apresentação oral", "poster": "Pôster", "training": "Treinamento", "attendance": "Participação", "organization": "Organização"}},
     "cta": {"title": "O que vocês gostariam de apresentar?", "body": "Escrevam para nós no grupo e conversamos."}
   },
   "news": {
     "overline": "Novidades", "title": "Chamadas e novidades",
-    "lead": "Congressos, bolsas, cursos, seminários e chamadas de outras instituições, compartilhados pela rede. As reuniões do grupo estão em Atividades.",
+    "lead": "Chamadas de outras instituições. As reuniões do grupo estão em Atividades.",
     "current": "Abertas", "archive": "Já passaram",
     "empty": "Ainda não há novidades publicadas. Se souberem de uma chamada, podem compartilhá-la no grupo do WhatsApp.",
     "types": {"congress": "Congresso", "grant": "Bolsa", "course": "Curso", "seminar": "Seminário", "call": "Chamada", "other": "Novidade"},
@@ -84,14 +84,14 @@
     "soon_title": "Próximos encerramentos", "no_deadline": "Sem data limite",
     "link": "Mais informações", "published": "Publicada em {date}", "virtual": "Online",
     "resources": {"overline": "Para ter à mão", "title": "Recursos permanentes",
-      "lead": "Cursos abertos, dados e redes sem data de encerramento que vale a pena conhecer.",
+      "lead": "Sem data de encerramento: sempre disponíveis.",
       "empty": "Ainda não há recursos carregados.",
       "types": {"course": "Curso", "data": "Dados", "guide": "Guia", "tool": "Ferramenta", "network": "Rede"}},
     "subscribe": {
       "overline": "Lista de e-mails", "title": "Receber as novidades por e-mail",
-      "body": "A lista de divulgação do grupo avisa sobre congressos, bolsas, cursos e seminários de outras instituições. Um e-mail de vez em quando, e é possível cancelar a inscrição a qualquer momento.",
+      "body": "Chamadas de outras instituições, um e-mail de vez em quando. Cancelamento em um clique.",
       "cta": "Inscrever-me", "mail": "Inscrever-me por e-mail", "rss": "Seguir por RSS",
-      "note": "A lista é administrada pelo GECAL. Os endereços não são compartilhados nem publicados."
+      "note": "Os endereços não são compartilhados nem publicados."
     }
   },
   "join": {

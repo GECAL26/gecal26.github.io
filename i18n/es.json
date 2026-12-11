@@ -66,14 +66,14 @@
     "add_to_calendar": "Agregar a mi calendario",
     "calendar": {"overline": "Calendario", "title": "Seguir el calendario de GECAL", "body": "Las reuniones se publican en el calendario del grupo. Al suscribirse, cada reunión aparece sola en el calendario propio, con los cambios de horario incluidos.", "google": "Agregar a Google Calendar", "ics": "Suscribirse desde otra aplicación"},
     "participations": {"overline": "La red en eventos", "title": "Participaciones de GECAL",
-      "lead": "Congresos, talleres y cursos donde integrantes de la red presentaron trabajos o participaron en representación del grupo.",
+      "lead": "Dónde estuvo la red y qué presentó cada quien.",
       "empty": "Todavía no hay participaciones cargadas.",
       "formats": {"talk": "Presentación oral", "poster": "Póster", "training": "Entrenamiento", "attendance": "Participación", "organization": "Organización"}},
     "cta": {"title": "¿Qué les gustaría presentar?", "body": "Escríbannos en el grupo y lo conversamos."}
   },
   "news": {
     "overline": "Novedades", "title": "Convocatorias y novedades",
-    "lead": "Congresos, becas, cursos, seminarios y convocatorias de otras instituciones, compartidos por la red. Las reuniones del grupo están en Actividades.",
+    "lead": "Convocatorias de otras instituciones. Las reuniones del grupo están en Actividades.",
     "current": "Vigentes", "archive": "Ya pasaron",
     "empty": "Todavía no hay novedades publicadas. Si conocen una convocatoria, pueden compartirla en el grupo de WhatsApp.",
     "types": {"congress": "Congreso", "grant": "Beca", "course": "Curso", "seminar": "Seminario", "call": "Convocatoria", "other": "Novedad"},
@@ -84,14 +84,14 @@
     "soon_title": "Próximos cierres", "no_deadline": "Sin fecha límite",
     "link": "Más información", "published": "Publicada el {date}", "virtual": "Virtual",
     "resources": {"overline": "Para tener a mano", "title": "Recursos permanentes",
-      "lead": "Cursos abiertos, datos y redes que no tienen fecha de cierre y conviene conocer.",
+      "lead": "Sin fecha de cierre: están siempre disponibles.",
       "empty": "Todavía no hay recursos cargados.",
       "types": {"course": "Curso", "data": "Datos", "guide": "Guía", "tool": "Herramienta", "network": "Red"}},
     "subscribe": {
       "overline": "Lista de correo", "title": "Recibir las novedades por mail",
-      "body": "La lista de difusión del grupo avisa de congresos, becas, cursos y seminarios de otras instituciones. Un correo cada tanto, y se puede dar de baja en cualquier momento.",
+      "body": "Convocatorias de otras instituciones, un correo cada tanto. Baja en un clic.",
       "cta": "Suscribirme", "mail": "Suscribirme por correo", "rss": "Seguir por RSS",
-      "note": "La lista la administra GECAL. Las direcciones no se comparten con nadie ni se publican."
+      "note": "Las direcciones no se comparten ni se publican."
     }
   },
   "join": {

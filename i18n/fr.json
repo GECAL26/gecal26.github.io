@@ -66,14 +66,14 @@
     "add_to_calendar": "Ajouter à mon agenda",
     "calendar": {"overline": "Agenda", "title": "Suivre l'agenda de GECAL", "body": "Les réunions sont publiées dans l'agenda du groupe. Après abonnement, chaque réunion apparaît dans votre propre agenda, changements d'horaire compris.", "google": "Ajouter à Google Agenda", "ics": "S'abonner depuis une autre application"},
     "participations": {"overline": "Le réseau dans les événements", "title": "Participations de GECAL",
-      "lead": "Congrès, ateliers et cours où des membres du réseau ont présenté des travaux ou participé au nom du groupe.",
+      "lead": "Où le réseau est passé et ce que chacun a présenté.",
       "empty": "Aucune participation enregistrée pour le moment.",
       "formats": {"talk": "Présentation orale", "poster": "Poster", "training": "Formation", "attendance": "Participation", "organization": "Organisation"}},
     "cta": {"title": "Que souhaiteriez-vous présenter ?", "body": "Écrivez-nous dans le groupe et nous en discuterons."}
   },
   "news": {
     "overline": "Actualités", "title": "Appels et actualités",
-    "lead": "Congrès, bourses, cours, séminaires et appels d'autres institutions, partagés par le réseau. Les réunions du groupe se trouvent dans Activités.",
+    "lead": "Appels d'autres institutions. Les réunions du groupe se trouvent dans Activités.",
     "current": "En cours", "archive": "Passés",
     "empty": "Aucune actualité publiée pour le moment. Si vous connaissez un appel, partagez-le dans le groupe WhatsApp.",
     "types": {"congress": "Congrès", "grant": "Bourse", "course": "Cours", "seminar": "Séminaire", "call": "Appel", "other": "Actualité"},
@@ -84,14 +84,14 @@
     "soon_title": "Prochaines clôtures", "no_deadline": "Sans date limite",
     "link": "Plus d'informations", "published": "Publié le {date}", "virtual": "En ligne",
     "resources": {"overline": "À garder sous la main", "title": "Ressources permanentes",
-      "lead": "Cours ouverts, données et réseaux sans date limite qu'il vaut la peine de connaître.",
+      "lead": "Sans date limite : toujours disponibles.",
       "empty": "Aucune ressource pour le moment.",
       "types": {"course": "Cours", "data": "Données", "guide": "Guide", "tool": "Outil", "network": "Réseau"}},
     "subscribe": {
       "overline": "Liste de diffusion", "title": "Recevoir les actualités par courriel",
-      "body": "La liste de diffusion du groupe annonce les congrès, bourses, cours et séminaires d'autres institutions. Un courriel de temps en temps, et le désabonnement est possible à tout moment.",
+      "body": "Appels d'autres institutions, un courriel de temps en temps. Désabonnement en un clic.",
       "cta": "S'abonner", "mail": "S'abonner par courriel", "rss": "Suivre par RSS",
-      "note": "La liste est gérée par GECAL. Les adresses ne sont ni partagées ni publiées."
+      "note": "Les adresses ne sont ni partagées ni publiées."
     }
   },
   "join": {

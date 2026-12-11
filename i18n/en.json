@@ -66,14 +66,14 @@
     "add_to_calendar": "Add to my calendar",
     "calendar": {"overline": "Calendar", "title": "Follow the GECAL calendar", "body": "Meetings are published in the group calendar. Once subscribed, every meeting shows up in your own calendar, schedule changes included.", "google": "Add to Google Calendar", "ics": "Subscribe from another app"},
     "participations": {"overline": "The network at events", "title": "GECAL participations",
-      "lead": "Conferences, workshops and courses where members of the network presented work or took part on behalf of the group.",
+      "lead": "Where the network has been and what each member presented.",
       "empty": "No participations recorded yet.",
       "formats": {"talk": "Talk", "poster": "Poster", "training": "Training", "attendance": "Attendance", "organization": "Organizing"}},
     "cta": {"title": "What would you like to present?", "body": "Write to us in the group and we will talk it over."}
   },
   "news": {
     "overline": "News", "title": "Calls and news",
-    "lead": "Conferences, grants, courses, seminars and calls from other institutions, shared by the network. The group's own meetings are under Activities.",
+    "lead": "Calls from other institutions. The group's own meetings are under Activities.",
     "current": "Open", "archive": "Past",
     "empty": "No news published yet. If you know about a call, share it in the WhatsApp group.",
     "types": {"congress": "Conference", "grant": "Grant", "course": "Course", "seminar": "Seminar", "call": "Call", "other": "News"},
@@ -84,14 +84,14 @@
     "soon_title": "Closing soon", "no_deadline": "No deadline",
     "link": "More information", "published": "Published on {date}", "virtual": "Online",
     "resources": {"overline": "Worth keeping at hand", "title": "Standing resources",
-      "lead": "Open courses, data and networks with no closing date that are worth knowing about.",
+      "lead": "No closing date: always available.",
       "empty": "No resources listed yet.",
       "types": {"course": "Course", "data": "Data", "guide": "Guide", "tool": "Tool", "network": "Network"}},
     "subscribe": {
       "overline": "Mailing list", "title": "Get the news by email",
-      "body": "The group mailing list announces conferences, grants, courses and seminars from other institutions. An email every now and then, and you can unsubscribe at any time.",
+      "body": "Calls from other institutions, an email every now and then. Unsubscribe in one click.",
       "cta": "Subscribe", "mail": "Subscribe by email", "rss": "Follow by RSS",
-      "note": "The list is run by GECAL. Addresses are never shared or published."
+      "note": "Addresses are never shared or published."
     }
   },
   "join": {

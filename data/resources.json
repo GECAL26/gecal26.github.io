@@ -6,7 +6,7 @@
       "type": "course",
       "title": "Fundamentals of Remote Sensing for Air Quality Applications",
       "org": "ARSET, NASA",
-      "summary": "Curso introductorio de teledetección aplicada a la calidad del aire: qué contaminantes se observan desde el espacio, cómo se derivan los parámetros geofísicos a partir de la radiación que miden los sensores, qué productos hay disponibles y qué puede y qué no puede resolver el satélite. Dos horas, con certificado al terminar; hay que crear una cuenta gratuita en la plataforma de ARSET.",
+      "summary": "Qué contaminantes se ven desde el espacio, cómo se derivan de la radiación medida y qué puede y qué no puede resolver el satélite. Dos horas, con certificado.",
       "note": "Autoguiado · en inglés · gratuito",
       "link": "https://www.earthdata.nasa.gov/learn/trainings/fundamentals-remote-sensing-air-quality-applications",
       "draft": false
@@ -16,7 +16,7 @@
       "type": "network",
       "title": "SDS-WAS: el sistema de avisos de tormentas de polvo y su nodo para las Américas",
       "org": "Organización Meteorológica Mundial y CIMH",
-      "summary": "El SDS-WAS funciona como una federación de centros de investigación, servicios operativos y usuarios, organizada en nodos regionales: más de 25 organizaciones aportan pronósticos diarios de polvo, con nueve modelos globales y más de quince regionales. El nodo de las Américas lo coordina el Centro Regional de Barbados, en el Instituto de Meteorología e Hidrología del Caribe.",
+      "summary": "Red de centros y servicios que publica pronósticos diarios de polvo. El nodo de las Américas lo coordina el centro de Barbados, en el CIMH.",
       "note": "En inglés",
       "link": "https://community.wmo.int/node/37389",
       "draft": false

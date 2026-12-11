@@ -405,3 +405,15 @@ sub,sup{line-height:0}
   .soon__name{max-width:26ch}
   .arch{grid-template-columns:1fr;gap:2px}
 }
+
+/* ---------- Novedades: menos peso al texto corrido ---------- */
+.news-card__cover{height:116px}
+.news-card__text{font:400 15px/24px var(--font-sans);color:var(--ink-muted);display:-webkit-box;-webkit-line-clamp:4;line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.news-card__meta{font-size:14px;line-height:21px}
+.news-card__title{font-size:22px;line-height:29px}
+.section__head .lead{font-size:17px;line-height:27px;margin-top:var(--space-2)}
+.res .gecal-card__body{font:400 15px/24px var(--font-sans);color:var(--ink-muted)}
+.res .gecal-card__title{font-size:20px;line-height:27px}
+.count{font-size:14px}
+.band__text small{font-size:13px;line-height:20px}
+@media (max-width:760px){.news-card__text{-webkit-line-clamp:6;line-clamp:6}}
