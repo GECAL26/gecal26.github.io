@@ -21,8 +21,8 @@
   "stats": {"source": "Source: the group's registration form, as of {date}."},
   "home": {
     "hero": {
-      "title": "Air that connects Latin America",
-      "lead": "GECAL is a peer scientific community: people and institutions working on air quality in Latin America who share methods, data and monitoring networks.",
+      "title": "A scientific network on air quality in Latin America",
+      "lead": "People and institutions that share methods, data and monitoring networks, and discuss their air quality work among peers.",
       "see_community": "See the community"
     },
     "about": {

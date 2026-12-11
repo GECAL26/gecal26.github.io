@@ -67,7 +67,7 @@ var r=document.documentElement;r.dataset.theme=d?"dark":"light";r.dataset.themeP
   </div>
 </header>
 
-<main id="contenido">
+<main id="contenido"{% if page == "home" %} class="main--zonas"{% endif %}>
 {% block content %}{% endblock %}
 </main>
 

@@ -509,8 +509,8 @@ sub,sup{line-height:0}
 .line__link{margin-top:auto;padding-top:var(--space-3);font:600 15px/20px var(--font-display)}
 
 /* El mapa de estaciones deja de ser un panel de producto: texto y figura. */
-.feature{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);background:transparent;border:none;
-  border-radius:0;padding:0;align-items:center;gap:var(--space-7)}
+.feature{grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr);background:transparent;border:none;
+  border-radius:0;padding:0;align-items:start;gap:var(--space-7)}
 .feature__text{gap:var(--space-4)}
 .feature__lead{margin:0;font:400 17px/28px var(--font-sans)}
 .feature__media{border-radius:var(--radius-md)}
@@ -523,3 +523,19 @@ sub,sup{line-height:0}
   .mast__inner{padding:var(--space-6) var(--space-5)}
   .mast__art{opacity:.34}
 }
+
+/* --- Franjas de la portada -------------------------------------------------
+   Cada bloque ocupa el ancho de la pantalla y alterna fondo, con filete entre
+   uno y otro. Las tarjetas rellenas quedan en las franjas sin tinte y las
+   blancas en las tintadas, para que nunca se confundan con el fondo. */
+.zone{padding:var(--space-7) 0}
+.zone--mast{padding-top:var(--space-6);padding-bottom:var(--space-7)}
+.zone--tint{background:var(--surface-200);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.zone--deep{background:var(--hero-bg);color:var(--on-deep);padding:var(--space-7) 0}
+.zone--deep .h2{color:var(--on-deep)}
+.band--flush{background:transparent;border-radius:0;padding:0}
+.zone--deep .gecal-btn--primary{background:var(--cta-bg);color:var(--cta-ink)}
+.zone--deep .gecal-btn--primary:hover{background:var(--cta-hover);color:var(--cta-ink)}
+.zone--deep .gecal-btn--secondary{color:var(--on-deep);border-color:var(--hero-line)}
+.zone--deep .gecal-btn--secondary:hover{background:rgba(255,255,255,.12);color:var(--on-deep)}
+.main--zonas + .site-footer{margin-top:0}

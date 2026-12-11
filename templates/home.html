@@ -1,31 +1,35 @@
 {% extends "base.html" %}
 {% import "macros.html" as ui with context %}
 {% block content %}
-<div class="container">
 
-  {# Cabecera institucional: el nombre completo manda, y las cifras de la red
-     entran acá porque son lo que acredita a la red, no una sección aparte. #}
-  <section class="mast" aria-labelledby="hero-title">
-    <img class="mast__art" src="{{ rel('static/img/gecal-hero-red.svg') }}" alt="" width="1000" height="520">
-    <div class="mast__inner">
-      <p class="mast__name">{{ ui.brand_name() }}</p>
-      <h1 class="mast__title" id="hero-title">{{ t('home.hero.title') }}</h1>
-      <span class="gecal-rule" aria-hidden="true"></span>
-      <p class="mast__lead">{{ t('home.hero.lead') }}</p>
-      <div class="row">
-        <a class="gecal-btn gecal-btn--primary" href="{{ site.whatsapp_url }}">{{ t('cta.join_group') }}</a>
-        <a class="gecal-btn gecal-btn--secondary" href="{{ link('community') }}">{{ t('home.hero.see_community') }}</a>
+{# La portada se lee por bloques: cada sección es una franja de ancho completo
+   y el fondo alterna, así se ve dónde termina un tema y empieza el otro. #}
+<section class="zone zone--mast" aria-labelledby="hero-title">
+  <div class="container">
+    <div class="mast">
+      <img class="mast__art" src="{{ rel('static/img/gecal-hero-red.svg') }}" alt="" width="1000" height="520">
+      <div class="mast__inner">
+        <p class="mast__name">{{ ui.brand_name() }}</p>
+        <h1 class="mast__title" id="hero-title">{{ t('home.hero.title') }}</h1>
+        <span class="gecal-rule" aria-hidden="true"></span>
+        <p class="mast__lead">{{ t('home.hero.lead') }}</p>
+        <div class="row">
+          <a class="gecal-btn gecal-btn--primary" href="{{ site.whatsapp_url }}">{{ t('cta.join_group') }}</a>
+          <a class="gecal-btn gecal-btn--secondary" href="{{ link('community') }}">{{ t('home.hero.see_community') }}</a>
+        </div>
       </div>
+      <dl class="factbar">
+        <div class="fact"><dt>{{ t('home.stats.members') }}</dt><dd>{{ net.members }}</dd></div>
+        <div class="fact"><dt>{{ t('home.stats.countries') }}</dt><dd>{{ net.countries | length }}</dd></div>
+        <div class="fact"><dt>{{ t('home.stats.areas') }}</dt><dd>{{ net.areas | length }}</dd></div>
+        <p class="factbar__src">{{ t('stats.source', date=as_of_text) }}</p>
+      </dl>
     </div>
-    <dl class="factbar">
-      <div class="fact"><dt>{{ t('home.stats.members') }}</dt><dd>{{ net.members }}</dd></div>
-      <div class="fact"><dt>{{ t('home.stats.countries') }}</dt><dd>{{ net.countries | length }}</dd></div>
-      <div class="fact"><dt>{{ t('home.stats.areas') }}</dt><dd>{{ net.areas | length }}</dd></div>
-      <p class="factbar__src">{{ t('stats.source', date=as_of_text) }}</p>
-    </dl>
-  </section>
+  </div>
+</section>
 
-  <section class="section" aria-labelledby="about-title">
+<section class="zone" aria-labelledby="about-title">
+  <div class="container">
     {{ ui.head(t('home.about.overline'), t('home.about.title'), 'about-title',
                link('about'), t('home.about.more')) }}
     <ol class="lines">
@@ -38,10 +42,12 @@
       </li>
       {% endfor %}
     </ol>
-  </section>
+  </div>
+</section>
 
-  {% if site.stations_map_url %}
-  <section class="section" aria-labelledby="stations-title">
+{% if site.stations_map_url %}
+<section class="zone zone--tint" aria-labelledby="stations-title">
+  <div class="container">
     {{ ui.head(t('home.stations.overline'), t('home.stations.title'), 'stations-title') }}
     <div class="feature">
       <div class="feature__text">
@@ -55,10 +61,12 @@
         <img src="{{ rel('static/img/mapa-estaciones.webp') }}" alt="{{ t('home.stations.alt') }}" width="759" height="900" loading="lazy">
       </a>
     </div>
-  </section>
-  {% endif %}
+  </div>
+</section>
+{% endif %}
 
-  <section class="section" aria-labelledby="next-title">
+<section class="zone" aria-labelledby="next-title">
+  <div class="container">
     {{ ui.head(t('home.next.overline'), t('home.next.title'), 'next-title',
                link('activities'), t('home.next.all')) }}
     {% if next_event %}
@@ -67,9 +75,11 @@
     {% else %}
       <p class="empty">{{ t('home.next.empty') }}</p>
     {% endif %}
-  </section>
+  </div>
+</section>
 
-  <section class="section" aria-labelledby="news-title">
+<section class="zone zone--tint" aria-labelledby="news-title">
+  <div class="container">
     {{ ui.head(t('home.news.overline'), t('home.news.title'), 'news-title',
                link('news'), t('home.news.all')) }}
     {% if latest_news %}
@@ -79,16 +89,20 @@
     {% else %}
       <p class="empty">{{ t('home.news.empty') }}</p>
     {% endif %}
-  </section>
+  </div>
+</section>
 
-  <section class="section" aria-labelledby="stats-title">
+<section class="zone" aria-labelledby="stats-title">
+  <div class="container">
     {{ ui.head(t('home.stats.overline'), t('home.stats.title'), 'stats-title',
                link('community'), t('home.hero.see_community')) }}
     {{ ui.map() }}
-  </section>
+  </div>
+</section>
 
-  <section class="section" aria-labelledby="cta-title">
-    <div class="band">
+<section class="zone zone--deep" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="band band--flush">
       <div class="band__text">
         <h2 class="h2" id="cta-title">{{ t('home.cta.title') }}</h2>
         <p>{{ t('home.cta.body') }}</p>
@@ -101,8 +115,8 @@
         {{ ui.social(t('footer.social')) }}
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-</div>
 {% endblock %}
 {% block scripts %}<script src="{{ asset('static/js/map.js') }}" defer></script>{% endblock %}

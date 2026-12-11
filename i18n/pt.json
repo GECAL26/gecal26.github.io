@@ -21,8 +21,8 @@
   "stats": {"source": "Fonte: formulário de registro do grupo, com dados até {date}."},
   "home": {
     "hero": {
-      "title": "Ar que conecta a América Latina",
-      "lead": "O GECAL é uma comunidade científica entre pares: pessoas e instituições de qualidade do ar da América Latina que compartilham métodos, dados e redes de monitoramento.",
+      "title": "Uma rede científica de qualidade do ar na América Latina",
+      "lead": "Pessoas e instituições que compartilham métodos, dados e redes de monitoramento, e discutem entre pares seu trabalho sobre a qualidade do ar da região.",
       "see_community": "Ver a comunidade"
     },
     "about": {

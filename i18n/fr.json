@@ -21,8 +21,8 @@
   "stats": {"source": "Source : formulaire d'inscription du groupe, à la date du {date}."},
   "home": {
     "hero": {
-      "title": "L'air qui relie l'Amérique latine",
-      "lead": "GECAL est une communauté scientifique entre pairs : des personnes et des institutions de la qualité de l'air en Amérique latine qui partagent méthodes, données et réseaux de surveillance.",
+      "title": "Un réseau scientifique sur la qualité de l'air en Amérique latine",
+      "lead": "Des personnes et des institutions qui partagent méthodes, données et réseaux de surveillance, et discutent entre pairs de leurs travaux sur la qualité de l'air de la région.",
       "see_community": "Voir la communauté"
     },
     "about": {
