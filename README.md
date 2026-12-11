@@ -69,7 +69,13 @@ del propio grupo van en el calendario). Hay dos ejemplos con `"draft": true`; re
 (`congress`, `grant`, `course`, `seminar`, `call`, `other`), `title`, `org`, `place` o `virtual: true`, `when`, `summary`, `link`,
 `published` y, si corresponde, `deadline`. `title`, `summary`, `place` y `when` aceptan texto o `{es,en,fr,pt}`.
 La tarjeta muestra sola los días que faltan (en ámbar cuando quedan 15 o menos) y la novedad pasa a "Ya pasaron" después del `deadline`,
-del `until` o a los 120 días de publicada. El build falla si falta un campo o una fecha está mal escrita.
+del `until` o a los 120 días de publicada. Las vigentes se ordenan por fecha de cierre, la más próxima primero, y las que no tienen van al
+final; arriba de la lista sale el índice de próximos cierres. El build falla si falta un campo o una fecha está mal escrita.
+
+Cada tipo tiene su color y su portada dibujada (`cover_art` en `templates/macros.html`), con un desfase distinto por tarjeta para que dos
+del mismo tipo no se vean calcadas. El color es decorativo: el tipo siempre va escrito al lado. Para poner una imagen real en lugar del
+dibujo —un flyer, una foto—, se guarda en `static/img/news/` y se pone su ruta en `image`: `"image": "static/img/news/casap.png"`.
+Solo imágenes propias o con permiso de quien las hizo: el flyer de un congreso ajeno es material con derechos de sus organizadores.
 
 **Cargar un recurso permanente.** `data/resources.json`: cursos abiertos, datos, guías, herramientas y redes que **no** tienen fecha de cierre, lo contrario de una novedad. Se publican al final de Novedades, en el orden del archivo. Campos: `id`, `type` (`course`, `data`, `guide`, `tool`, `network`), `title`, `org`, `summary`, `note` (una línea corta de condiciones: idioma, costo, modalidad, separada con ·) y `link`. `title`, `summary` y `note` aceptan texto o `{es,en,fr,pt}`. En cuanto algo tiene fecha límite, va a `data/news.json`.
 

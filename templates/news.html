@@ -14,6 +14,7 @@
     <div class="section__head"><h2 class="h2" id="news-title">{{ t('news.current') }}</h2></div>
 
     {% if news_current %}
+    {{ ui.deadline_strip(news_current | selectattr('deadline') | list, t) }}
     <form class="filters filters--news" data-filters role="search" hidden>
       <div class="field"><label for="f-nq">{{ t('news.f_search') }}</label><input id="f-nq" name="q" type="search" autocomplete="off" placeholder="{{ t('news.f_search_ph') }}"></div>
       <div class="field"><label for="f-ntype">{{ t('news.f_type') }}</label>
@@ -52,9 +53,9 @@
   {% if news_past %}
   <section class="section" aria-labelledby="news-past-title">
     <div class="section__head"><h2 class="h2" id="news-past-title">{{ t('news.archive') }}</h2></div>
-    <div class="news">
-      {% for n in news_past %}{{ ui.news_card(n, t) }}{% endfor %}
-    </div>
+    <ul class="archive">
+      {% for n in news_past %}{{ ui.news_row(n, t) }}{% endfor %}
+    </ul>
   </section>
   {% endif %}
 

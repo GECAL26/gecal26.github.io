@@ -50,6 +50,9 @@ COUNTRY_TZ = {
 COUNTRY_ORDER = sorted(COUNTRY_TZ)
 COLORS = ["cyan", "blue", "teal", "green", "lime", "orange"]  # decorativos; el nombre del país siempre va escrito
 NEWS_TYPES = ["congress", "grant", "course", "seminar", "call", "other"]  # tipos válidos en data/news.json
+# Cada tipo tiene su color y su portada dibujada, para reconocerlo de un vistazo. El color es decorativo:
+# el tipo siempre va escrito al lado.
+NEWS_COLORS = {"congress": "blue", "grant": "green", "course": "cyan", "seminar": "teal", "call": "orange", "other": "lime"}
 PART_FORMATS = ["talk", "poster", "training", "attendance", "organization"]  # aportes en data/participations.json
 RES_TYPES = ["course", "data", "guide", "tool", "network"]  # tipos válidos en data/resources.json
 NEWS_DAYS = 120   # sin 'until' ni 'deadline', una novedad pasa al archivo a los 120 días
@@ -242,6 +245,8 @@ def news_views(lang):
         lugar = texto(it["place"], lang) if it.get("place") else (lookup("news.virtual") if it.get("virtual") else "")
         view = {
             "id": it["id"], "type": it["type"], "type_label": lookup(f"news.types.{it['type']}"),
+            "color": NEWS_COLORS[it["type"]], "image": it.get("image") or "",
+            "shift": sum(ord(c) for c in it["id"]) % 9,  # desfase del dibujo: dos tarjetas del mismo tipo no se ven calcadas
             "title": texto(it["title"], lang), "summary": texto(it["summary"], lang) if it.get("summary") else "",
             "org": it.get("org") or "", "place": lugar, "when": texto(it["when"], lang) if it.get("when") else "",
             "link": it.get("link") or "", "published": pub, "published_text": fmt_date(pub, lang, short=True),
@@ -250,7 +255,9 @@ def news_views(lang):
         }
         view["search"] = sort_key(" ".join([view["title"], view["org"], view["place"], view["when"], view["summary"], view["type_label"]]))
         (archivo if hasta < hoy else vigentes).append(view)
+    # Lo que cierra antes, primero: es lo que la gente viene a buscar. Sin fecha límite, al final, por fecha de carga.
     vigentes.sort(key=lambda x: (x["published"], x["id"]), reverse=True)
+    vigentes.sort(key=lambda x: x["deadline"] or date.max)
     archivo.sort(key=lambda x: (x["published"], x["id"]), reverse=True)
     return vigentes, archivo
 

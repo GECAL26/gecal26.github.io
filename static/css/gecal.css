@@ -342,3 +342,66 @@ sub,sup{line-height:0}
 .res .gecal-card__body{margin:var(--space-2) 0 0}
 .res__note{margin:var(--space-3) 0 0;font:600 13px/20px var(--font-display);color:var(--ink-muted);letter-spacing:.02em}
 @media (max-width:760px){.resources{grid-template-columns:1fr}.res{padding:var(--space-5)}}
+
+/* ---------- Novedades: tarjetas con portada, índice de cierres y archivo en filas ---------- */
+.news-card--congress,.arch--congress{--tone:var(--blue)}
+.news-card--grant{--tone:var(--green)}
+.news-card--course{--tone:var(--cyan)}
+.news-card--seminar{--tone:var(--teal)}
+.news-card--call{--tone:var(--orange)}
+.news-card--other{--tone:var(--lime)}
+.news-card--blue{--tone:var(--blue)}
+.news-card--green{--tone:var(--green)}
+.news-card--cyan{--tone:var(--cyan)}
+.news-card--teal{--tone:var(--teal)}
+.news-card--orange{--tone:var(--orange)}
+.news-card--lime{--tone:var(--lime)}
+.news-card{padding:0;gap:0;overflow:hidden;scroll-margin-top:110px;background:var(--surface-100)}
+.news-card__cover{position:relative;height:132px;color:var(--tone);background:var(--surface-300);overflow:hidden}
+@supports (background:color-mix(in srgb,red 10%,blue)){.news-card__cover{background:color-mix(in srgb,var(--tone) 16%,var(--surface-100))}}
+.news-card__cover svg{display:block;width:100%;height:100%;fill:currentColor}
+.news-card__cover img{display:block;width:100%;height:100%;object-fit:cover}
+.news-card__type,.news-card__days{position:absolute;top:var(--space-4);padding:4px var(--space-3);border-radius:var(--radius-full);font:600 12px/18px var(--font-display);letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+.news-card__type{left:var(--space-5);background:var(--surface-100);color:var(--ink)}
+.news-card__days{right:var(--space-5);background:var(--success-bg);color:var(--success);text-transform:none;letter-spacing:0;font-size:13px}
+.news-card__days--soon{background:var(--warning-bg);color:var(--warning)}
+.news-card__days--closed{background:var(--surface-300);color:var(--ink-muted)}
+.news-card__body{display:flex;flex-direction:column;flex:1;gap:var(--space-2);padding:var(--space-5) var(--space-6) var(--space-6)}
+.news-card__title{margin:0;font:700 23px/30px var(--font-display);color:var(--ink)}
+.news-card__title a{color:inherit;text-decoration:none;background-image:linear-gradient(var(--tone),var(--tone));background-size:0 2px;background-position:0 100%;background-repeat:no-repeat;transition:background-size .2s}
+.news-card__title a:hover,.news-card__title a:focus-visible{background-size:100% 2px}
+.news-card__meta{margin:0;font:600 15px/22px var(--font-display);color:var(--ink-muted)}
+.news-card__text{margin:var(--space-2) 0 0;font:400 16px/26px var(--font-sans);color:var(--ink)}
+.news-card__foot{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--space-2) var(--space-4);margin-top:auto;padding-top:var(--space-4)}
+.news-card__dl{font:600 15px/22px var(--font-display);color:var(--ink)}
+.news-card--closed{background:transparent}
+.news-card--closed .news-card__cover{filter:grayscale(1);opacity:.55}
+.news-card--closed .news-card__title,.news-card--closed .news-card__text{color:var(--ink-muted)}
+.news--home .news-card__cover{height:104px}
+.news--home .news-card__title{font-size:20px;line-height:27px}
+
+.soon{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-5);padding:var(--space-4) var(--space-5);margin-bottom:var(--space-6);background:var(--surface-200);border:1px solid var(--line);border-radius:var(--radius-lg)}
+.soon__title{margin:0;font:600 12px/18px var(--font-display);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted)}
+.soon__list{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);list-style:none;margin:0;padding:0}
+.soon__item a{display:inline-flex;align-items:baseline;gap:var(--space-2);max-width:100%;color:var(--ink);text-decoration:none;border-bottom:2px solid transparent;padding-bottom:1px}
+.soon__item a:hover,.soon__item a:focus-visible{border-bottom-color:var(--tone)}
+.soon__days{flex-shrink:0;font:700 14px/20px var(--font-display);color:var(--success)}
+.soon__item--soon .soon__days{color:var(--warning)}
+.soon__name{font:400 15px/22px var(--font-sans);max-width:36ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.archive{list-style:none;margin:0;padding:0}
+.arch{display:grid;grid-template-columns:132px minmax(0,1fr) minmax(0,auto);gap:var(--space-2) var(--space-5);align-items:baseline;padding:var(--space-4) 0;border-bottom:1px solid var(--line)}
+.arch:first-child{border-top:1px solid var(--line)}
+.arch__type{font:600 12px/20px var(--font-display);letter-spacing:.07em;text-transform:uppercase;color:var(--ink-muted)}
+.arch__name{font:600 17px/25px var(--font-display);color:var(--ink)}
+.arch__name a{color:inherit}
+.arch__meta{font:400 15px/23px var(--font-sans);color:var(--ink-muted)}
+@media (max-width:760px){
+  .news-card__cover{height:108px}
+  .news-card__body{padding:var(--space-4) var(--space-5) var(--space-5)}
+  .news-card__title{font-size:21px;line-height:28px}
+  .soon{flex-direction:column;align-items:flex-start;gap:var(--space-3)}
+  .soon__list{flex-direction:column;gap:var(--space-2)}
+  .soon__name{max-width:26ch}
+  .arch{grid-template-columns:1fr;gap:2px}
+}

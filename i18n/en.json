@@ -81,6 +81,7 @@
     "count": "Showing {n} of {total}", "none": "No news matches the filters.",
     "deadline": "Closes on {date}", "days_one": "{n} day left", "days_other": "{n} days left",
     "last_day": "last day", "closed": "closed", "soon": "closing soon",
+    "soon_title": "Closing soon", "no_deadline": "No deadline",
     "link": "More information", "published": "Published on {date}", "virtual": "Online",
     "resources": {"overline": "Worth keeping at hand", "title": "Standing resources",
       "lead": "Open courses, data and networks with no closing date that are worth knowing about.",

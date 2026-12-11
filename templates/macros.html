@@ -90,27 +90,69 @@
 {% endmacro %}
 
 {# Novedad de otra institución: congreso, beca, curso, seminario o convocatoria. #}
+{# Portada dibujada: una trama por tipo, con su color, y un desfase propio de cada tarjeta. Decorativa:
+   el tipo va escrito al lado, nunca se confía solo en el color. #}
+{% macro cover_art(type, shift=0) %}
+{%- set dx = shift * 9 - 36 -%}
+{%- if type == 'congress' -%}
+<svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g opacity=".42" transform="translate({{ dx }} 0)">{% for i in range(13) %}<circle cx="{{ -20 + i * 32 }}" cy="{{ 66 + (10 if i % 2 else -10) }}" r="24"/>{% endfor %}</g></svg>
+{%- elif type == 'grant' -%}
+<svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="9" opacity=".45" transform="translate({{ dx }} 0)">{% for i in range(6) %}<path d="M{{ -40 + i * 76 }} 150a38 38 0 0 1 76 0"/><path d="M{{ -78 + i * 76 }} 150a76 76 0 0 1 152 0"/>{% endfor %}</g></svg>
+{%- elif type == 'course' -%}
+<svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g opacity=".45" transform="translate({{ dx }} 0)">{% for y in [16, 44, 72, 100, 128] %}{% for i in range(16) %}<circle cx="{{ -10 + i * 24 }}" cy="{{ y }}" r="{{ 6.5 if (i + y) % 5 == 0 else 3.5 }}"/>{% endfor %}{% endfor %}</g></svg>
+{%- elif type == 'seminar' -%}
+<svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g opacity=".4" transform="translate({{ dx }} 0)">{% for i in range(10) %}<path d="M{{ -90 + i * 46 }} 132 L{{ -34 + i * 46 }} 0 l20 0 L{{ -70 + i * 46 }} 132 Z"/>{% endfor %}</g></svg>
+{%- elif type == 'call' -%}
+<svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g opacity=".45" transform="translate({{ dx }} 0)">{% for i in range(7) %}<path d="M{{ -30 + i * 58 }} 132 {{ 0 + i * 58 }} {{ 40 + (i % 3) * 22 }} {{ 30 + i * 58 }} 132Z"/>{% endfor %}</g></svg>
+{%- else -%}
+<svg viewBox="0 0 320 132" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="8" opacity=".4" transform="translate({{ dx }} 0)">{% for y in [30, 62, 94, 126] %}<path d="M-60 {{ y }}q26-22 52 0t52 0 52 0 52 0 52 0 52 0"/>{% endfor %}</g></svg>
+{%- endif -%}
+{% endmacro %}
+
 {% macro news_card(n, t) %}
-<article class="news-card{% if n.state == 'closed' %} news-card--closed{% endif %}" data-news data-type="{{ n.type }}" data-text="{{ n.search }}">
-  <div class="news-card__head">
-    <p class="gecal-overline">{{ n.type_label }}</p>
+<article id="n-{{ n.id }}" class="news-card news-card--{{ n.color }}{% if n.state == 'closed' %} news-card--closed{% endif %}" data-news data-type="{{ n.type }}" data-text="{{ n.search }}">
+  <div class="news-card__cover">
+    {% if n.image %}<img src="{{ rel(n.image) }}" alt="" loading="lazy">{% else %}{{ cover_art(n.type, n.shift) }}{% endif %}
+    <span class="news-card__type">{{ n.type_label }}</span>
     {% if n.days_text %}<span class="news-card__days news-card__days--{{ n.state }}">{{ n.days_text }}</span>{% endif %}
   </div>
-  <h3 class="gecal-card__title">{{ n.title }}</h3>
-  {% if n.org %}<p class="news-card__org">{{ n.org }}</p>{% endif %}
-  {% if n.summary %}<p class="gecal-card__body">{{ n.summary }}</p>{% endif %}
-  {% if n.place or n.when or n.deadline_text %}
-  <ul class="tags">
-    {% if n.place %}<li class="gecal-tag gecal-tag--solid">{{ n.place }}</li>{% endif %}
-    {% if n.when %}<li class="gecal-tag gecal-tag--solid">{{ n.when }}</li>{% endif %}
-    {% if n.deadline_text %}<li class="gecal-tag"><span class="gecal-tag__dot" style="--tag-dot:var({{ '--orange' if n.state in ('soon', 'closed') else '--teal' }})"></span>{{ n.deadline_text }}</li>{% endif %}
-  </ul>
-  {% endif %}
-  <div class="news-card__foot">
-    {% if n.link %}<a class="gecal-card__link" href="{{ n.link }}">{{ t('news.link') }}</a>{% endif %}
-    <span class="news-card__date">{{ t('news.published', date=n.published_text) }}</span>
+  <div class="news-card__body">
+    <h3 class="news-card__title">{% if n.link %}<a href="{{ n.link }}">{{ n.title }}</a>{% else %}{{ n.title }}{% endif %}</h3>
+    {% set datos = [n.org, n.place, n.when] | select | list %}
+    {% if datos %}<p class="news-card__meta">{{ datos | join(' · ') }}</p>{% endif %}
+    {% if n.summary %}<p class="news-card__text">{{ n.summary }}</p>{% endif %}
+    <div class="news-card__foot">
+      <span class="news-card__dl">{{ n.deadline_text or t('news.no_deadline') }}</span>
+      {% if n.link %}<a class="gecal-card__link" href="{{ n.link }}">{{ t('news.link') }}</a>{% endif %}
+    </div>
   </div>
 </article>
+{% endmacro %}
+
+{# Índice de lo que cierra primero, para no tener que leer todas las tarjetas. #}
+{% macro deadline_strip(items, t) %}
+{% if items %}
+<nav class="soon" aria-label="{{ t('news.soon_title') }}">
+  <p class="soon__title">{{ t('news.soon_title') }}</p>
+  <ul class="soon__list">
+    {% for n in items %}
+    <li class="soon__item soon__item--{{ n.state }} news-card--{{ n.color }}">
+      <a href="#n-{{ n.id }}"><span class="soon__days">{{ n.days_text }}</span><span class="soon__name">{{ n.title }}</span></a>
+    </li>
+    {% endfor %}
+  </ul>
+</nav>
+{% endif %}
+{% endmacro %}
+
+{# Fila del archivo: lo que ya pasó se lee de un vistazo, sin ocupar una tarjeta entera. #}
+{% macro news_row(n, t) %}
+<li class="arch">
+  <span class="arch__type">{{ n.type_label }}</span>
+  <span class="arch__name">{% if n.link %}<a href="{{ n.link }}">{{ n.title }}</a>{% else %}{{ n.title }}{% endif %}</span>
+  {% set datos = [n.place, n.when] | select | list %}
+  <span class="arch__meta">{{ datos | join(' · ') }}</span>
+</li>
 {% endmacro %}
 
 {# Recurso permanente: sin fecha de cierre, a diferencia de una novedad. #}

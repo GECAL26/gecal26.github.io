@@ -81,6 +81,7 @@
     "count": "Affichage de {n} sur {total}", "none": "Aucune actualité ne correspond aux filtres.",
     "deadline": "Clôture le {date}", "days_one": "{n} jour restant", "days_other": "{n} jours restants",
     "last_day": "dernier jour", "closed": "clôturé", "soon": "clôture bientôt",
+    "soon_title": "Prochaines clôtures", "no_deadline": "Sans date limite",
     "link": "Plus d'informations", "published": "Publié le {date}", "virtual": "En ligne",
     "resources": {"overline": "À garder sous la main", "title": "Ressources permanentes",
       "lead": "Cours ouverts, données et réseaux sans date limite qu'il vaut la peine de connaître.",
