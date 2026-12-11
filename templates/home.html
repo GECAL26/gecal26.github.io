@@ -18,10 +18,8 @@
   </section>
 
   <section class="section" aria-labelledby="about-title">
-    <div class="section__head">
-      <p class="gecal-overline">{{ t('home.about.overline') }}</p>
-      <h2 class="h2" id="about-title">{{ t('home.about.title') }}</h2>
-    </div>
+    {{ ui.head(t('home.about.overline'), t('home.about.title'), 'about-title',
+               link('about'), t('home.about.more')) }}
     <div class="grid grid--3">
       {% for key, target in [('methods','activities'),('data','community'),('networks','community')] %}
       <article class="gecal-card">
@@ -32,7 +30,6 @@
       </article>
       {% endfor %}
     </div>
-    <p style="margin-top:var(--space-5)"><a class="gecal-btn gecal-btn--secondary" href="{{ link('about') }}">{{ t('home.about.more') }}</a></p>
   </section>
 
   {% if site.stations_map_url %}
@@ -56,52 +53,38 @@
   {% endif %}
 
   <section class="section" aria-labelledby="next-title">
-    <div class="section__head">
-      <p class="gecal-overline">{{ t('home.next.overline') }}</p>
-      <h2 class="h2" id="next-title">{{ t('home.next.title') }}</h2>
-    </div>
+    {{ ui.head(t('home.next.overline'), t('home.next.title'), 'next-title',
+               link('activities'), t('home.next.all')) }}
     {% if next_event %}
       {{ ui.event(next_event, t) }}
       <p class="zones-note" style="margin-top:var(--space-3)">{{ t('activities.zones_note') }}</p>
-      <p style="margin-top:var(--space-4)"><a class="gecal-btn gecal-btn--secondary" href="{{ link('activities') }}">{{ t('home.next.all') }}</a></p>
     {% else %}
       <p class="empty">{{ t('home.next.empty') }}</p>
     {% endif %}
   </section>
 
   <section class="section" aria-labelledby="news-title">
-    <div class="section__head">
-      <p class="gecal-overline">{{ t('home.news.overline') }}</p>
-      <h2 class="h2" id="news-title">{{ t('home.news.title') }}</h2>
-    </div>
+    {{ ui.head(t('home.news.overline'), t('home.news.title'), 'news-title',
+               link('news'), t('home.news.all')) }}
     {% if latest_news %}
       <div class="news news--home">
         {% for n in latest_news %}{{ ui.news_card(n, t) }}{% endfor %}
       </div>
-      <p style="margin-top:var(--space-5)"><a class="gecal-btn gecal-btn--secondary" href="{{ link('news') }}">{{ t('home.news.all') }}</a></p>
     {% else %}
       <p class="empty">{{ t('home.news.empty') }}</p>
     {% endif %}
   </section>
 
+  {# Las cifras y el mapa de países son el mismo dato contado de dos formas: van juntos. #}
   <section class="section" aria-labelledby="stats-title">
-    <div class="section__head">
-      <p class="gecal-overline">{{ t('home.stats.overline') }}</p>
-      <h2 class="h2" id="stats-title">{{ t('home.stats.title') }}</h2>
-    </div>
+    {{ ui.head(t('home.stats.overline'), t('home.stats.title'), 'stats-title',
+               link('community'), t('home.hero.see_community')) }}
     <div class="stats">
       <div class="gecal-stat"><span class="gecal-stat__value">{{ net.members }}</span><span class="gecal-stat__unit">{{ t('home.stats.members') }}</span></div>
       <div class="gecal-stat"><span class="gecal-stat__value">{{ net.countries | length }}</span><span class="gecal-stat__unit">{{ t('home.stats.countries') }}</span></div>
       <div class="gecal-stat"><span class="gecal-stat__value">{{ net.areas | length }}</span><span class="gecal-stat__unit">{{ t('home.stats.areas') }}</span></div>
     </div>
-    <p class="caption">{{ t('stats.source', date=as_of_text) }}</p>
-  </section>
-
-  <section class="section" aria-labelledby="countries-title">
-    <div class="section__head">
-      <p class="gecal-overline">{{ t('home.countries.overline') }}</p>
-      <h2 class="h2" id="countries-title">{{ t('home.countries.title') }}</h2>
-    </div>
+    <p class="caption" style="margin-bottom:var(--space-6)">{{ t('stats.source', date=as_of_text) }}</p>
     {{ ui.map() }}
   </section>
 

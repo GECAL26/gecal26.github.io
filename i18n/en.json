@@ -35,7 +35,6 @@
     "next": {"overline": "Next meeting", "title": "Coming up", "empty": "No meeting has been published yet. The next ones are announced in the WhatsApp group.", "all": "See all activities"},
     "news": {"overline": "News", "title": "Calls worth not missing", "all": "See all news", "empty": "No news published yet."},
     "stats": {"overline": "The network in numbers", "title": "Who takes part", "members": "registered members", "countries": "countries", "areas": "areas of work"},
-    "countries": {"overline": "Countries", "title": "Countries in the network"},
     "cta": {"title": "Do you work on air quality in Latin America?", "body": "The group brings together people and institutions from the region to exchange methods, data and experience.", "how": "How to join"}
   },
   "community": {

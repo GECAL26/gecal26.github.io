@@ -417,3 +417,57 @@ sub,sup{line-height:0}
 .count{font-size:14px}
 .band__text small{font-size:13px;line-height:20px}
 @media (max-width:760px){.news-card__text{-webkit-line-clamp:6;line-clamp:6}}
+
+/* --- Encabezados con enlace, fechas y listas de reuniones -------------------
+   El "ver todas" vuelve al encabezado y las reuniones repetidas pasan a filas:
+   la grilla de husos se muestra una sola vez por página. */
+.section__head--row{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:var(--space-5);flex-wrap:wrap}
+.section__titles{display:flex;flex-direction:column;gap:var(--space-3);min-width:0}
+.seemore{flex:0 0 auto;font:600 15px/22px var(--font-display);color:var(--action);white-space:nowrap;padding-bottom:3px}
+.seemore::after{content:" →"}
+
+.datechip{flex:0 0 auto;width:72px;padding:var(--space-3) 0;border-radius:var(--radius-md);background:var(--surface-300);
+  display:flex;flex-direction:column;align-items:center;gap:2px}
+.datechip__day{font:700 30px/32px var(--font-display);color:var(--ink);font-variant-numeric:tabular-nums}
+.datechip__mon{font:600 12px/16px var(--font-display);letter-spacing:.08em;color:var(--ink-muted)}
+
+.event__head{display:flex;gap:var(--space-5);align-items:flex-start}
+.event__id{min-width:0;display:flex;flex-direction:column;gap:var(--space-1)}
+.event__title{margin:0;font:700 24px/32px var(--font-display);color:var(--ink)}
+.event__by{margin:0;font:400 16px/24px var(--font-sans);color:var(--ink-muted)}
+.event__when{margin:var(--space-2) 0 0;font:700 18px/26px var(--font-display);color:var(--ink)}
+.event__ref{font:400 14px/22px var(--font-sans);color:var(--ink-muted);white-space:nowrap}
+.event__ref::before{content:"· "}
+
+.erows{display:flex;flex-direction:column}
+.erow{display:grid;grid-template-columns:auto 1fr auto;gap:var(--space-5);align-items:center;
+  padding:var(--space-4) 0;border-bottom:1px solid var(--line)}
+.erows .erow:last-child{border-bottom:none}
+.erow__body{min-width:0;display:flex;flex-direction:column;gap:2px}
+.erow__title{margin:0;font:700 19px/27px var(--font-display);color:var(--ink)}
+.erow__meta{margin:0;font:400 15px/23px var(--font-sans);color:var(--ink-muted)}
+.erow__cta{align-self:center}
+.erow--past{grid-template-columns:200px 1fr auto}
+.erow__date{margin:0;font:600 15px/23px var(--font-display);color:var(--ink-muted)}
+.erow .gecal-zones{margin-top:var(--space-3)}
+.erows .event{margin-top:var(--space-5)}
+
+/* Grilla de husos algo más compacta: ahora aparece una vez, no tres. */
+.gecal-zone{padding:6px 8px 8px}
+.gecal-zone__flags{font-size:23px;line-height:30px}
+.gecal-zone__time{font-size:27px;line-height:34px}
+.gecal-zone__names{margin-top:2px;font-size:13px;line-height:19px}
+
+@media (max-width:760px){
+  .erow,.erow--past{grid-template-columns:auto 1fr;gap:var(--space-4)}
+  .erow__cta{grid-column:2;justify-self:start}
+  .erow--past{grid-template-columns:1fr}
+  .erow--past .erow__cta{grid-column:1}
+  .event__head{gap:var(--space-4)}
+  .datechip{width:60px}
+  .datechip__day{font-size:26px;line-height:28px}
+  .event__title{font-size:21px;line-height:29px}
+  .event__ref{display:block;white-space:normal}
+  .event__ref::before{content:none}
+  .seemore{padding-bottom:0}
+}

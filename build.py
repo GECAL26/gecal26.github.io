@@ -318,6 +318,12 @@ def rss(lang, items, lookup):
     return "\n".join(partes + ["</channel>", "</rss>", ""])
 
 
+def chip_fecha(d, lang):
+    """Día y mes abreviado para el bloque de fecha de cada reunión (18 / FEB)."""
+    lk = make_t(lang)[2]
+    return {"day_num": d.day, "month_short": lk("date.months")[d.month - 1][:3].upper(), "year": d.year}
+
+
 def event_views(lang):
     t = make_t(lang)[0]
     cname = I18N[lang]["countries"]
@@ -335,7 +341,8 @@ def event_views(lang):
         if not ev.get("start"):  # reunión ya realizada: basta la fecha ("date"), sin inventar hora
             if ev.get("date"):
                 d = date.fromisoformat(ev["date"])
-                view.update(start=datetime(d.year, d.month, d.day, tzinfo=timezone.utc), date_text=fmt_date(d, lang))
+                view.update(start=datetime(d.year, d.month, d.day, tzinfo=timezone.utc),
+                            date_text=fmt_date(d, lang, short=True), **chip_fecha(d, lang))
                 past_dated.append(view)
             else:
                 past_undated.append(view)
@@ -354,11 +361,20 @@ def event_views(lang):
         } for off in sorted(boxes)]
         view.update(start=start, date_text=fmt_date(host, lang), host_time=host.strftime("%H:%M"),
                     host_text=t("activities.host_time", country=cname[ev["tz_ref"]], utc=utc_label(host.utcoffset())),
-                    add_url=add_to_calendar_url(view["title"], start, ev.get("duration_min", 90), view["presenter"], view["link"]))
+                    add_url=add_to_calendar_url(view["title"], start, ev.get("duration_min", 90), view["presenter"], view["link"]),
+                    # Firma horaria: si dos reuniones coinciden en todos los husos, la grilla se muestra una sola vez.
+                    zones_key=tuple((z["utc"], z["time"], z["day_shift"]) for z in view["zones"]),
+                    **chip_fecha(host, lang))
         end = start + timedelta(minutes=ev.get("duration_min", 90))
-        (upcoming if end >= NOW else past_dated).append(view)
+        if end < NOW:
+            view["date_text"] = fmt_date(host, lang, short=True)  # ya pasó: alcanza la fecha
+            past_dated.append(view)
+        else:
+            upcoming.append(view)
     upcoming.sort(key=lambda e: e["start"])
     past_dated.sort(key=lambda e: e["start"], reverse=True)
+    for e in upcoming[1:]:  # la grilla completa va en la primera; las demás solo si cambian de hora
+        e["same_hour"] = e["zones_key"] == upcoming[0]["zones_key"]
     return upcoming, past_dated + past_undated
 
 

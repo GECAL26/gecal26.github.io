@@ -28,20 +28,35 @@
 </div>
 {% endmacro %}
 
-{% macro event(ev, t, past=False) %}
-<article class="event{% if past %} event--past{% endif %}">
-  <div class="event__meta">
-    <p class="gecal-overline">{{ t('activities.types.' ~ ev.type) }}</p>
-    <h3 class="gecal-card__title">{{ ev.title }}</h3>
-    {% if ev.presenter %}<p class="muted">{{ t('activities.presents') }}: {{ ev.presenter }}</p>{% endif %}
+{# Encabezado de sección. Con href, el "ver todas" va en la misma línea del título
+   en vez de quedar como un botón suelto al final del bloque. #}
+{% macro head(overline, title, id, href=None, more=None, lead=None) %}
+<div class="section__head{% if href %} section__head--row{% endif %}">
+  <div class="section__titles">
+    {% if overline %}<p class="gecal-overline">{{ overline }}</p>{% endif %}
+    <h2 class="h2" id="{{ id }}">{{ title }}</h2>
+    {% if lead %}<p class="lead">{{ lead }}</p>{% endif %}
   </div>
-  {% if past %}
-    {% if ev.date_text %}<p class="event__host">{{ ev.date_text }}</p>{% endif %}
-    {% if ev.recording %}<p><a class="gecal-btn gecal-btn--secondary" href="{{ ev.recording }}">{{ t('activities.watch_recording') }}</a></p>{% endif %}
-  {% else %}
-  <div class="event__meta">
-    <p class="event__when">{{ ev.date_text }} · {{ ev.host_time }}</p>
-    <p class="event__host">{{ ev.host_text }}</p>
+  {% if href %}<a class="seemore" href="{{ href }}">{{ more }}</a>{% endif %}
+</div>
+{% endmacro %}
+
+{# Bloque de fecha: el dato que más se busca en una lista de reuniones. #}
+{% macro date_chip(ev) %}
+<div class="datechip"><span class="datechip__day">{{ ev.day_num }}</span><span class="datechip__mon">{{ ev.month_short }}</span></div>
+{% endmacro %}
+
+{# Reunión próxima destacada: la única que lleva la grilla de husos completa. #}
+{% macro event(ev, t) %}
+<article class="event">
+  <div class="event__head">
+    {{ date_chip(ev) }}
+    <div class="event__id">
+      <p class="gecal-overline">{{ t('activities.types.' ~ ev.type) }}</p>
+      <h3 class="event__title">{{ ev.title }}</h3>
+      {% if ev.presenter %}<p class="event__by">{{ t('activities.presents') }}: {{ ev.presenter }}</p>{% endif %}
+      <p class="event__when">{{ ev.date_text }} · {{ ev.host_time }} <span class="event__ref">{{ ev.host_text }}</span></p>
+    </div>
   </div>
   {{ zones(ev) }}
   {% if ev.link or ev.add_url %}
@@ -50,7 +65,31 @@
     {% if ev.add_url %}<a class="gecal-btn gecal-btn--secondary" href="{{ ev.add_url }}">{{ t('activities.add_to_calendar') }}</a>{% endif %}
   </div>
   {% endif %}
-  {% endif %}
+</article>
+{% endmacro %}
+
+{# Reuniones siguientes: fila compacta. La grilla de husos solo reaparece si cambia la hora. #}
+{% macro event_row(ev, t) %}
+<article class="erow">
+  {{ date_chip(ev) }}
+  <div class="erow__body">
+    <h3 class="erow__title">{{ ev.title }}</h3>
+    <p class="erow__meta">{{ ev.date_text }} · {{ ev.host_time }}{% if ev.presenter %} · {{ ev.presenter }}{% endif %}</p>
+    {% if not ev.same_hour %}<p class="erow__meta">{{ ev.host_text }}</p>{{ zones(ev) }}{% endif %}
+  </div>
+  {% if ev.add_url %}<a class="gecal-btn gecal-btn--secondary gecal-btn--sm erow__cta" href="{{ ev.add_url }}">{{ t('activities.add_to_calendar') }}</a>{% endif %}
+</article>
+{% endmacro %}
+
+{# Reuniones ya realizadas: lista densa, fecha a la izquierda y grabación a la derecha. #}
+{% macro event_past(ev, t) %}
+<article class="erow erow--past">
+  <p class="erow__date">{{ ev.date_text }}</p>
+  <div class="erow__body">
+    <h3 class="erow__title">{{ ev.title }}</h3>
+    {% if ev.presenter %}<p class="erow__meta">{{ ev.presenter }}</p>{% endif %}
+  </div>
+  {% if ev.recording %}<a class="gecal-btn gecal-btn--secondary gecal-btn--sm erow__cta" href="{{ ev.recording }}">{{ t('activities.watch_recording') }}</a>{% endif %}
 </article>
 {% endmacro %}
 

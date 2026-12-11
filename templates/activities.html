@@ -11,28 +11,34 @@
   </header>
 
   <section class="section" aria-labelledby="up-title">
-    <div class="section__head"><h2 class="h2" id="up-title">{{ t('activities.upcoming') }}</h2></div>
-    {% for ev in upcoming %}{{ ui.event(ev, t) }}{% else %}
-    <p class="empty">{{ t('activities.empty') }}</p>
-    {% endfor %}
-    {% if upcoming %}<p class="zones-note" style="margin-top:var(--space-4)">{{ t('activities.zones_note') }}</p>{% endif %}
+    {{ ui.head(None, t('activities.upcoming'), 'up-title') }}
+    {% if upcoming %}
+      {{ ui.event(upcoming[0], t) }}
+      {% if upcoming | length > 1 %}
+      <div class="erows">
+        {% for ev in upcoming[1:] %}{{ ui.event_row(ev, t) }}{% endfor %}
+      </div>
+      {% endif %}
+      <p class="zones-note" style="margin-top:var(--space-4)">{{ t('activities.zones_note') }}</p>
+    {% else %}
+      <p class="empty">{{ t('activities.empty') }}</p>
+    {% endif %}
     <div style="margin-top:var(--space-6)">{{ ui.calendar_card(t) }}</div>
   </section>
 
   {% if past %}
   <section class="section" aria-labelledby="past-title">
-    <div class="section__head"><h2 class="h2" id="past-title">{{ t('activities.past') }}</h2></div>
-    {% if site.youtube_url %}<p class="lead" style="margin-bottom:var(--space-5)"><a href="{{ site.youtube_url }}">{{ t('activities.channel') }}</a></p>{% endif %}
-    {% for ev in past %}{{ ui.event(ev, t, past=True) }}{% endfor %}
+    {{ ui.head(None, t('activities.past'), 'past-title',
+               site.youtube_url or None, t('activities.channel')) }}
+    <div class="erows">
+      {% for ev in past %}{{ ui.event_past(ev, t) }}{% endfor %}
+    </div>
   </section>
   {% endif %}
 
   <section class="section" aria-labelledby="part-title">
-    <div class="section__head">
-      <p class="gecal-overline">{{ t('activities.participations.overline') }}</p>
-      <h2 class="h2" id="part-title">{{ t('activities.participations.title') }}</h2>
-      <p class="lead">{{ t('activities.participations.lead') }}</p>
-    </div>
+    {{ ui.head(t('activities.participations.overline'), t('activities.participations.title'),
+               'part-title', lead=t('activities.participations.lead')) }}
     {% if participations %}
     <div class="parts">
       {% for p in participations %}{{ ui.participation(p) }}{% endfor %}

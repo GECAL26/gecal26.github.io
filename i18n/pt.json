@@ -35,7 +35,6 @@
     "next": {"overline": "Próxima reunião", "title": "O que vem por aí", "empty": "Ainda não há reunião publicada. As próximas são divulgadas no grupo do WhatsApp.", "all": "Ver todas as atividades"},
     "news": {"overline": "Novidades", "title": "Chamadas que vale a pena não perder", "all": "Ver todas as novidades", "empty": "Ainda não há novidades publicadas."},
     "stats": {"overline": "A rede em números", "title": "Quem participa", "members": "integrantes registrados", "countries": "países", "areas": "áreas de trabalho"},
-    "countries": {"overline": "Países", "title": "Países da rede"},
     "cta": {"title": "Você trabalha com qualidade do ar na América Latina?", "body": "O grupo reúne pessoas e instituições da região para trocar métodos, dados e experiências.", "how": "Como participar"}
   },
   "community": {
